@@ -1,0 +1,16 @@
+{
+  "name": "sift-slides",
+  "description": "SIFT (Slide Incremental-Frame Trimmer): condense slide decks by removing incremental-build pages.",
+  "owner": {
+    "name": "osw4ldd",
+    "url": "https://github.com/osw4ldd"
+  },
+  "plugins": [
+    {
+      "name": "sift",
+      "source": "./",
+      "description": "Remove redundant incremental-build pages and duplicates from slide decks, verify integrity, export a clean PDF.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1B2A41"/>
+  <!-- incoming slide cards -->
+  <g fill="none" stroke="#F08A24" stroke-width="8" stroke-linejoin="round">
+    <rect x="62" y="74" width="92" height="60" rx="8" transform="rotate(-8 108 104)" fill="#F08A24" fill-opacity="0.18"/>
+    <rect x="206" y="52" width="92" height="60" rx="8" transform="rotate(4 252 82)" fill="#F08A24" fill-opacity="0.18"/>
+    <rect x="344" y="74" width="92" height="60" rx="8" transform="rotate(9 390 104)" fill="#F08A24" fill-opacity="0.18"/>
+  </g>
+  <g stroke="#F08A24" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="108" y1="150" x2="150" y2="186"/>
+    <line x1="252" y1="130" x2="252" y2="176"/>
+    <line x1="390" y1="150" x2="352" y2="186"/>
+  </g>
+  <!-- funnel -->
+  <path d="M84 196 H428 L296 330 V400 L216 440 V330 Z" fill="#F08A24" stroke="#F08A24" stroke-width="12" stroke-linejoin="round"/>
+  <g stroke="#1B2A41" stroke-width="7" stroke-linecap="round">
+    <line x1="140" y1="226" x2="372" y2="226"/>
+    <line x1="190" y1="262" x2="322" y2="262"/>
+    <line x1="228" y1="298" x2="284" y2="298"/>
+  </g>
+  <!-- outgoing card -->
+  <rect x="212" y="446" width="88" height="40" rx="7" fill="#F08A24" stroke="#fff" stroke-width="0"/>
+  <text x="256" y="474" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="4" text-anchor="middle" fill="#1B2A41">SIFT</text>
+</svg>

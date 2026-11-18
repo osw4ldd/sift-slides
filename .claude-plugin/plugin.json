@@ -1,0 +1,13 @@
+{
+  "name": "sift",
+  "version": "1.0.0",
+  "description": "Remove redundant incremental-build pages and duplicates from slide decks (PDF/PPTX), verify nothing is lost, and export a clean PDF.",
+  "author": {
+    "name": "osw4ldd",
+    "url": "https://github.com/osw4ldd"
+  },
+  "homepage": "https://github.com/osw4ldd/sift-slides",
+  "repository": "https://github.com/osw4ldd/sift-slides",
+  "license": "MIT",
+  "keywords": ["slides", "pdf", "pptx", "presentation", "beamer", "overlays", "claude-code", "skill"]
+}

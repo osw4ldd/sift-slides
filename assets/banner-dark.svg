@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+<title id="t">SIFT</title><desc id="d">Stacked slide cards pass through a sieve; fewer cards come out.</desc>
+<rect x="1" y="1" width="1278" height="318" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
+<text x="64" y="172" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="6" fill="#F0F6FC">SIFT</text>
+<rect x="68" y="196" width="96" height="6" rx="3" fill="#F08A24"/>
+<text x="66" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" fill="#9DA7B3">Trim incremental build slides.</text>
+<text x="66" y="268" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#F0F6FC">Keep the essence.</text>
+<g opacity="1"><rect x="600" y="64" width="104" height="68" rx="6" fill="#1B2A41" stroke="#3B4F6B" stroke-width="1.5"/><rect x="600" y="64" width="104" height="14" rx="6" fill="#3B4F6B"/><rect x="600" y="72" width="104" height="6" fill="#3B4F6B"/><rect x="610" y="90" width="42.0" height="5" rx="2.5" fill="#6B7F9C"/><rect x="610" y="101" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="610" y="112" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<g opacity="1"><rect x="614" y="78" width="104" height="68" rx="6" fill="#1B2A41" stroke="#3B4F6B" stroke-width="1.5"/><rect x="614" y="78" width="104" height="14" rx="6" fill="#3B4F6B"/><rect x="614" y="86" width="104" height="6" fill="#3B4F6B"/><rect x="624" y="104" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/><rect x="624" y="115" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="624" y="126" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<g opacity="1"><rect x="628" y="92" width="104" height="68" rx="6" fill="#1B2A41" stroke="#3B4F6B" stroke-width="1.5"/><rect x="628" y="92" width="104" height="14" rx="6" fill="#3B4F6B"/><rect x="628" y="100" width="104" height="6" fill="#3B4F6B"/><rect x="638" y="118" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="638" y="129" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="638" y="140" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<g opacity="1"><rect x="642" y="106" width="104" height="68" rx="6" fill="#1B2A41" stroke="#3B4F6B" stroke-width="1.5"/><rect x="642" y="106" width="104" height="14" rx="6" fill="#3B4F6B"/><rect x="642" y="114" width="104" height="6" fill="#3B4F6B"/><rect x="652" y="132" width="67.2" height="5" rx="2.5" fill="#6B7F9C"/><rect x="652" y="143" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="652" y="154" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<g opacity="1"><rect x="656" y="120" width="104" height="68" rx="6" fill="#1B2A41" stroke="#3B4F6B" stroke-width="1.5"/><rect x="656" y="120" width="104" height="14" rx="6" fill="#F08A24"/><rect x="656" y="128" width="104" height="6" fill="#F08A24"/><rect x="666" y="146" width="75.60000000000001" height="5" rx="2.5" fill="#6B7F9C"/><rect x="666" y="157" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="666" y="168" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<path d="M 748 160 H 782" stroke="#9DA7B3" stroke-width="3" stroke-linecap="round"/><path d="M 774 152 L 784 160 L 774 168" fill="none" stroke="#9DA7B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 800 62 L 940 128 V 192 L 800 258 Z" fill="#F08A24" fill-opacity="0.14" stroke="#F08A24" stroke-width="4" stroke-linejoin="round"/>
+<line x1="823" y1="72.8" x2="823" y2="247.2" stroke="#F08A24" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="846" y1="83.7" x2="846" y2="236.3" stroke="#F08A24" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="869" y1="94.5" x2="869" y2="225.5" stroke="#F08A24" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="892" y1="105.4" x2="892" y2="214.6" stroke="#F08A24" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="915" y1="116.2" x2="915" y2="203.8" stroke="#F08A24" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="800" y1="100" x2="880.6" y2="100" stroke="#F08A24" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="800" y1="130" x2="940.0" y2="130" stroke="#F08A24" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="800" y1="160" x2="940.0" y2="160" stroke="#F08A24" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="800" y1="190" x2="940.0" y2="190" stroke="#F08A24" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="800" y1="220" x2="880.6" y2="220" stroke="#F08A24" stroke-opacity="0.35" stroke-width="2"/>
+<path d="M 950 160 H 984" stroke="#9DA7B3" stroke-width="3" stroke-linecap="round"/><path d="M 976 152 L 986 160 L 976 168" fill="none" stroke="#9DA7B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g opacity="1"><rect x="1000" y="90" width="104" height="68" rx="6" fill="#1B2A41" stroke="#F08A24" stroke-width="1.5"/><rect x="1000" y="90" width="104" height="14" rx="6" fill="#F08A24"/><rect x="1000" y="98" width="104" height="6" fill="#F08A24"/><rect x="1010" y="116" width="75.60000000000001" height="5" rx="2.5" fill="#6B7F9C"/><rect x="1010" y="127" width="58.8" height="5" rx="2.5" fill="#6B7F9C"/><rect x="1010" y="138" width="67.2" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<g opacity="1"><rect x="1118" y="124" width="104" height="68" rx="6" fill="#1B2A41" stroke="#F08A24" stroke-width="1.5"/><rect x="1118" y="124" width="104" height="14" rx="6" fill="#F08A24"/><rect x="1118" y="132" width="104" height="6" fill="#F08A24"/><rect x="1128" y="150" width="75.60000000000001" height="5" rx="2.5" fill="#6B7F9C"/><rect x="1128" y="161" width="67.2" height="5" rx="2.5" fill="#6B7F9C"/><rect x="1128" y="172" width="50.4" height="5" rx="2.5" fill="#6B7F9C"/></g>
+<text x="1000" y="262" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#9DA7B3">5 pages in, 2 essentials out</text>
+</svg>

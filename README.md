@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F08A24"></a>
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1B2A41">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-1B2A41">
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-1B2A41">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-F08A24">
   <img alt="PDF and PPTX" src="https://img.shields.io/badge/input-PDF%20%7C%20PPTX-1B2A41">
@@ -20,7 +20,7 @@
 
 ## Why
 
-Lecture decks often reveal a slide bullet by bullet: the same slide appears on five pages, and the last page shows everything. For reading, printing or revision, only that last page matters. SIFT keeps it and drops the rest, plus exact duplicates.
+Lecture decks often reveal a slide bullet by bullet: the same slide appears on five pages, and the last page shows everything. For reading, printing or revision, only that last page matters. SIFT keeps it and drops the rest, plus exact duplicates. Since 1.1 the same goes for visuals: diagrams drawn box by box and pictures added one at a time are trimmed too, and pages whose pictures, highlights or charts differ are never mistaken for duplicates.
 
 ```
 page 1:  • A                      (drop)
@@ -45,6 +45,25 @@ page 3:  • A  • B  • C            keep  <- complete page
 
 Removed in the demo: pages 3-6 (build-up of "First Law"), page 10 (question only; page 11 shows the answer), pages 12-13 (build-up of "Second Law"). Both "Example 1" pages stay because their content differs. Files: [`examples/demo.pdf`](examples/demo.pdf), [`examples/demo_sifted.pdf`](examples/demo_sifted.pdf).
 
+### Visuals
+
+[`examples/visual_demo.pdf`](examples/visual_demo.pdf) (17 pages → 12) tests pictures and figures:
+
+| Pages | What changes | Result |
+| --- | --- | --- |
+| 2-4 | Diagram boxes appear one by one | keep 4 |
+| 7-9 | No text, pictures appear one by one | keep 9 |
+| 14-15 | Exact duplicate with a photo | keep 15 |
+| 5-6 | Same caption, different picture | keep both (1.0 dropped 5) |
+| 10-11 | Same agenda, highlight moves | keep both (1.0 dropped 10) |
+| 12-13 | Same labels, chart values change | keep both (1.0 dropped 12) |
+
+`vdiff` shows why. Page A, page B, and a change map (red: lost if A is removed, green: new on B, grey: unchanged, pale blue: text, which is checked separately):
+
+```
+python skills/sift/scripts/sift.py vdiff examples/visual_demo.pdf 10 11 --out diff.png
+```
+
 ## How it works
 
 Inside Claude Code, SIFT runs as a small agent team. The lead only plans; each worker does one job.
@@ -64,16 +83,20 @@ flowchart LR
 
 | Agent | Model | Job |
 | --- | --- | --- |
-| `sift-analyzer` | Sonnet | Extracts text and thumbnails, runs detection, confirms every candidate visually, writes `analysis.json`. |
-| `sift-editor` | Sonnet | Verifies no content or title is lost, checks the deck still flows, may restore pages, writes `final_plan.json`. |
+| `sift-analyzer` | Sonnet | Extracts text, pictures and thumbnails, runs detection, confirms every candidate visually (with `vdiff` where figures change), writes `analysis.json`. |
+| `sift-editor` | Sonnet | Verifies no text, title, picture or figure is lost, checks the deck still flows, may restore pages, writes `final_plan.json`. |
 | `sift-exporter` | Haiku | Builds the PDF and verifies the page count. Never overwrites the input. |
 
 **Detection rules**
 
-- A page is removable when the next page directly follows it, has the same title, contains at least 95% of its lines, and grows the content (incremental build).
+- A page is removable when the next page directly follows it, has the same title, contains at least 95% of its lines, **and is visually contained in it**: every picture is still there (matched by content hash) and every figure, shape and highlight outside the text is unchanged. The next page must grow the content (more text or more visuals).
+- Visual containment: both pages are rendered small, text lines are masked out, and pixels that differ from the background on page A must be unchanged on page B (high: ≤ 0.5% changed, medium: ≤ 2%).
+- Image-only builds (no text, pictures or shapes added) count like text builds.
 - Exact duplicate pages are removed.
-- Image-only near-duplicates and partial overlaps are review-only: flagged for the analyzer, never removed automatically.
-- Integrity check: any page whose text would be lost is restored.
+- Same text with different visuals (other picture, moved highlight, changed chart), noisy image-only near-duplicates and partial text overlaps are review-only: flagged for the analyzer, never removed automatically.
+- Integrity check: any page whose text, picture or figure would be lost is restored.
+
+The agents' rules for reading visuals are in [`skills/sift/references/visual-checks.md`](skills/sift/references/visual-checks.md).
 
 ## Install
 
@@ -126,16 +149,18 @@ python skills/sift/scripts/sift.py auto deck.pdf
 | `to-pdf` | `to-pdf INPUT OUTPUT` | Convert PPTX/PPT to PDF (PowerPoint on Windows, else LibreOffice). |
 | `extract` | `extract INPUT WORKDIR [--thumb-width N]` | Write per-page text and thumbnails to `WORKDIR/slides.json` (default width 480). |
 | `detect` | `detect SLIDES [--out FILE]` | Find redundant build runs from `slides.json`. |
-| `verify` | `verify SLIDES [--remove "3-5,9"]` | Check that removing pages loses no content or titles. |
+| `verify` | `verify SLIDES [--remove "3-5,9"] [--text-only]` | Check that removing pages loses no text, titles, pictures (`lost_images`) or figures (`visual_lost`). |
+| `vdiff` | `vdiff INPUT A B [--out PNG] [--width N]` | Compare two pages visually: metrics plus a side-by-side change map. |
 | `build` | `build INPUT OUTPUT [--remove "3-5,9"]` | Write a PDF without the removed pages. |
 | `auto` | `auto INPUT [-o OUTPUT] [--include-medium] [--workdir DIR]` | Run the whole pipeline without Claude. |
 
 ## Limitations
 
 - In-slide PowerPoint animations already export as one page, so there is nothing to trim.
-- Image-only or scanned decks rely on the analyzer's visual check; `auto` mode will not remove them.
+- Scanned decks: pixel noise makes builds look like changes, so they go to review and rely on the analyzer's visual check; `auto` will not remove them.
+- Highlight walk-throughs are kept page by page by default. Ask the agent if you want only the last one.
+- Visual checks compare pages of the same size, rendered at 200 px wide; changes smaller than a few pixels at that size are not seen.
 - The LibreOffice conversion path is untested on macOS/Linux.
-- Detection heuristics are text-based.
 
 ## Related projects
 
@@ -151,7 +176,8 @@ SIFT differs by adding agent review, an integrity check that restores lost conte
 ## Development
 
 ```
-python tests/make_demo_deck.py && python -m unittest discover -s tests -v
+python tests/make_demo_deck.py && python tests/make_visual_deck.py
+python -m unittest discover -s tests -v
 claude plugin validate .
 python assets/build_assets.py     # regenerate before/after images
 ```

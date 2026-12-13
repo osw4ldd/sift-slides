@@ -2,14 +2,16 @@
 """SIFT - Slide Incremental-Frame Trimmer.
 
 Finds and removes redundant incremental-build pages (bullet-by-bullet reveals,
-exact duplicates) from slide decks, keeps the complete final page of each
-build, checks that nothing is lost, and exports a clean PDF.
+figure-by-figure reveals, exact duplicates) from slide decks, keeps the
+complete final page of each build, checks that no text, image or figure is
+lost, and exports a clean PDF.
 
 Usage:
   sift.py to-pdf  <input.pptx|ppt> <output.pdf>
   sift.py extract <input.pdf> <workdir> [--thumb-width 480]
   sift.py detect  <workdir>/slides.json [--out candidates.json]
   sift.py verify  <workdir>/slides.json --remove "3-5,9"
+  sift.py vdiff   <input.pdf> <pageA> <pageB> [--out diff.png]
   sift.py build   <input.pdf> <output.pdf> --remove "3-5,9"
   sift.py auto    <input.pdf|pptx> [-o out.pdf] [--include-medium] [--workdir DIR]
 
@@ -27,7 +29,7 @@ import sys
 import tempfile
 from collections import Counter
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -170,6 +172,44 @@ def page_lines(page):
     return res
 
 
+def text_boxes(page):
+    """Bounding boxes of all non-empty text lines."""
+    res = []
+    for b in page.get_text("dict").get("blocks", []):
+        if b.get("type") != 0:
+            continue
+        for ln in b.get("lines", []):
+            if any(s.get("text", "").strip() for s in ln.get("spans", [])):
+                res.append(ln["bbox"])
+    return res
+
+
+def page_images(page):
+    """Embedded raster images placed on the page: [{digest, bbox}].
+
+    The digest is an MD5 of the decoded image, so the same picture placed again
+    (even under another xref or at another size) has the same digest.
+    Images smaller than 0.1% of the page (bullets, rules, specks) are ignored.
+    """
+    r = page.rect
+    min_area = 0.001 * r.width * r.height
+    res = []
+    try:
+        info = page.get_image_info(hashes=True)
+    except Exception:
+        return res
+    for im in info:
+        bb = fitz.Rect(im.get("bbox", (0, 0, 0, 0))) & r
+        if bb.is_empty or bb.width * bb.height < min_area:
+            continue
+        d = im.get("digest")
+        if not d:
+            continue
+        res.append({"digest": d.hex() if isinstance(d, (bytes, bytearray)) else str(d),
+                    "bbox": [round(x, 1) for x in bb]})
+    return res
+
+
 def do_extract(src, work, thumb_width=480):
     src = os.path.abspath(src)
     if not os.path.isfile(src):
@@ -201,7 +241,8 @@ def do_extract(src, work, thumb_width=480):
         pages.append({
             "page": i + 1, "title": title, "lines": lines, "norm_lines": norm,
             "word_count": sum(len(t.split()) for t in lines),
-            "image_count": len(page.get_images(full=True)), "thumb": rel,
+            "image_count": len(page.get_images(full=True)),
+            "images": page_images(page), "thumb": rel,
         })
     # boilerplate: page numbers, footers repeated on most pages
     for p in pages:
@@ -272,21 +313,185 @@ def load_slides(path):
         die("Cannot read slides.json: %s" % e)
 
 
+# ---------------------------------------------------------------- visuals
+# Visual containment: does page B still show every figure, image, shape and
+# highlight that page A shows? Both pages are rendered small in RGB. Text line
+# boxes of either page are masked out (text is checked separately, and text
+# that re-flows when bullets are added must not count as a visual change).
+# A pixel is "ink" on A when it differs from A's background colour. Ink pixels
+# of A that change on B are "lost"; background pixels of A that change on B are
+# "added". An additive visual build loses (almost) nothing.
+VIS_WIDTH = 200
+INK_T = 48            # max channel difference that counts as ink / as a change
+VIS_HIGH = 0.005      # lost/ink at or below this: visually contained (high)
+VIS_MED = 0.02        # lost/ink at or below this: visually contained (medium)
+VIS_MIN_PX = 4        # this many lost pixels are always tolerated (anti-aliasing)
+
+
+class Visuals:
+    """Lazy per-page renders, text masks and image digests of one PDF."""
+
+    def __init__(self, path, width=VIS_WIDTH):
+        try:
+            self.doc = fitz.open(path)
+        except Exception as e:
+            die("Cannot open source PDF for visual checks: %s" % e)
+        self.width = width
+        self._r = {}
+        self._img = {}
+
+    def render(self, i):
+        if i not in self._r:
+            page = self.doc[i]
+            z = self.width / page.rect.width
+            pix = page.get_pixmap(matrix=fitz.Matrix(z, z), colorspace=fitz.csRGB, alpha=False)
+            w, h, s = pix.width, pix.height, bytes(pix.samples)
+            mask = bytearray(w * h)
+            for x0, y0, x1, y1 in text_boxes(page):
+                a0 = max(0, int(x0 * z) - 1)
+                a1 = min(w, int(x1 * z) + 2)
+                for y in range(max(0, int(y0 * z) - 1), min(h, int(y1 * z) + 2)):
+                    mask[y * w + a0:y * w + a1] = b"\x01" * max(0, a1 - a0)
+            cnt = Counter(zip(s[0::3], s[1::3], s[2::3]))
+            q = Counter()
+            for (r, g, b), c in cnt.items():
+                q[(r >> 4, g >> 4, b >> 4)] += c
+            bq = q.most_common(1)[0][0]
+            # background = mean of the exact colours in the dominant bucket
+            tot = [0, 0, 0]
+            m = 0
+            for (r, g, b), c in cnt.items():
+                if (r >> 4, g >> 4, b >> 4) == bq:
+                    tot[0] += r * c; tot[1] += g * c; tot[2] += b * c; m += c
+            bg = tuple(int(t / m) for t in tot)
+            self._r[i] = (w, h, s, mask, bg)
+        return self._r[i]
+
+    def images(self, i):
+        if i not in self._img:
+            self._img[i] = {im["digest"] for im in page_images(self.doc[i])}
+        return self._img[i]
+
+    def compare(self, i, j):
+        """Visual containment of page i in page j (0-based). None if sizes differ."""
+        wa, ha, a, ma, bg = self.render(i)
+        wb, hb, b, mb, _ = self.render(j)
+        if (wa, ha) != (wb, hb):
+            return None
+        ink = lost = added = 0
+        br, bgc, bb = bg
+        for k in range(wa * ha):
+            if ma[k] or mb[k]:
+                continue
+            o = 3 * k
+            ar, ag, ab = a[o], a[o + 1], a[o + 2]
+            d = max(abs(ar - b[o]), abs(ag - b[o + 1]), abs(ab - b[o + 2]))
+            if max(abs(ar - br), abs(ag - bgc), abs(ab - bb)) > INK_T:
+                ink += 1
+                if d > INK_T:
+                    lost += 1
+            elif d > INK_T:
+                added += 1
+        n = float(wa * ha)
+        frac = lost / ink if ink else 0.0
+        missing = sorted(self.images(i) - self.images(j))
+        return {
+            "ink": round(ink / n, 4), "lost": round(frac, 4), "lost_px": lost,
+            "added": round(added / n, 4), "missing_images": len(missing),
+            "level": ("high" if lost <= max(VIS_HIGH * ink, VIS_MIN_PX) else
+                      "medium" if lost <= max(VIS_MED * ink, VIS_MIN_PX) else "none")
+            if not missing else "none",
+        }
+
+    def diff_png(self, i, j, out, width=480):
+        """Side-by-side render of page i, page j and a change map.
+
+        Change map: red = shown on A but gone or changed on B (would be lost
+        if A were removed), green = new on B, grey = unchanged ink, blue tint =
+        masked text area (text is checked separately).
+        """
+        old_w = self.width
+        self.width, self._r = width, {}
+        try:
+            wa, ha, a, ma, bg = self.render(i)
+            wb, hb, b, mb, _ = self.render(j)
+        finally:
+            self.width = old_w
+        self._r = {}
+        if (wa, ha) != (wb, hb):
+            die("Pages have different sizes; cannot diff")
+        dm = bytearray(wa * ha * 3)
+        for k in range(wa * ha):
+            o = 3 * k
+            d = max(abs(a[o] - b[o]), abs(a[o + 1] - b[o + 1]), abs(a[o + 2] - b[o + 2]))
+            ink = max(abs(a[o] - bg[0]), abs(a[o + 1] - bg[1]), abs(a[o + 2] - bg[2])) > INK_T
+            if ma[k] or mb[k]:
+                px = (205, 215, 245) if d > INK_T else (235, 240, 252)
+            elif ink and d > INK_T:
+                px = (220, 30, 30)
+            elif d > INK_T:
+                px = (30, 170, 60)
+            elif ink:
+                px = (150, 150, 150)
+            else:
+                px = (255, 255, 255)
+            dm[o:o + 3] = bytes(px)
+        gap = 8
+        W = wa * 3 + gap * 2
+        canvas = bytearray(b"\x40" * (W * ha * 3))
+        for y in range(ha):
+            row = y * W * 3
+            src = y * wa * 3
+            for col, buf in enumerate((a, b, dm)):
+                x = col * (wa + gap) * 3
+                canvas[row + x:row + x + wa * 3] = buf[src:src + wa * 3]
+        pix = fitz.Pixmap(fitz.csRGB, W, ha, bytes(canvas), 0)
+        pix.save(out)
+        return out
+
+
 def do_detect(data):
     P = data["pages"]
     n = len(P)
     nl = [p["norm_lines"] for p in P]
     tt = [norm_line(p.get("title", "")) for p in P]
+    vis = Visuals(data["source"])
+    if vis.doc.page_count != n:
+        die("slides.json and source PDF disagree on page count")
 
     def titles_ok(i, j):
         return tt[i] == tt[j] or not tt[i] or not tt[j]
 
-    steps = {}  # i -> containment for step i -> i+1
+    steps = {}  # i -> {"text": containment or None, "vis": compare(i, i+1)}
     review = []
     for i in range(n - 1):
         c = containment(nl[i], nl[i + 1])
-        if c is not None and c >= 0.95 and len(nl[i + 1]) >= len(nl[i]) and titles_ok(i, i + 1):
-            steps[i] = c
+        both_empty = not nl[i] and not nl[i + 1]
+        text_step = both_empty or (not nl[i]) or (
+            c is not None and c >= 0.95 and len(nl[i + 1]) >= len(nl[i]) and titles_ok(i, i + 1))
+        if text_step:
+            v = vis.compare(i, i + 1)
+            if v is None:
+                if c is not None:  # different page sizes: text-only judgement, never high
+                    steps[i] = {"text": c, "vis": None}
+                continue
+            if v["level"] != "none":
+                # a text-less page followed by a page with text: only when the
+                # text-less page actually shows something that carries over
+                if not nl[i] and nl[i + 1] and v["ink"] < 0.002:
+                    continue
+                steps[i] = {"text": c, "vis": v}
+            elif c is not None or both_empty:
+                why = []
+                if v["missing_images"]:
+                    why.append("%d image(s) not on the next page" % v["missing_images"])
+                if v["lost"] > VIS_MED:
+                    why.append("%.1f%% of the figure/graphic area changes" % (100 * v["lost"]))
+                review.append({"pages": [i + 1, i + 2], "score": v["lost"],
+                               "reason": ("text is contained in the next page but the visuals "
+                                          "differ (%s); keep both unless the figure is only "
+                                          "restyled" % ", ".join(why)) if c is not None else
+                                         ("pages without text, visuals differ (%s)" % ", ".join(why))})
         elif c is not None and 0.7 <= c < 0.95 and tt[i] and tt[i] == tt[i + 1]:
             review.append({"pages": [i + 1, i + 2], "score": round(c, 3),
                            "reason": "same title, partial containment (%.2f); check manually" % c})
@@ -298,31 +503,49 @@ def do_detect(data):
             while k in steps:
                 k += 1
             idx = list(range(i, k + 1))
-            high = all(steps[x] == 1.0 for x in range(i, k)) and (
-                len(nl[k]) > len(nl[i]) or all(nl[x] == nl[k] for x in idx))
-            dup = all(nl[x] == nl[k] for x in idx)
+            st = [steps[x] for x in range(i, k)]
+            text_dup = all(nl[x] == nl[k] for x in idx)
+            vis_dup = all(s["vis"] and s["vis"]["added"] == 0 and s["vis"]["lost_px"] == 0
+                          for s in st)
+            text_grows = len(nl[k]) > len(nl[i])
+            vis_grows = any(s["vis"] and s["vis"]["added"] > 0 for s in st)
+            all_textless = all(not nl[x] for x in idx)
+            high = all(s["vis"] is not None and s["vis"]["level"] == "high" and
+                       (s["text"] == 1.0 or (s["text"] is None and all_textless))
+                       for s in st) and (text_grows or vis_grows or text_dup)
+            if text_dup and vis_dup:
+                reason = "exact duplicate pages"
+            elif text_grows and vis_grows:
+                reason = "incremental build: each page adds text and figure elements"
+            elif text_grows or not text_dup:
+                reason = "incremental build: each page adds lines to the previous"
+            else:
+                reason = "visual build: same text, each page adds figure/image elements"
+            if not all_textless and any(not nl[x] for x in idx):
+                reason += " (starts with a page without text)"
             pages = [x + 1 for x in idx]
             runs.append({
                 "pages": pages, "keep": pages[-1], "remove": pages[:-1],
                 "confidence": "high" if high else "medium",
-                "reason": "exact duplicate pages" if dup else
-                          "incremental build: each page adds lines to the previous",
+                "reason": reason,
+                "visual": [{"pages": [x + 1, x + 2],
+                            **({k2: s["vis"][k2] for k2 in ("lost", "added", "missing_images")}
+                               if s["vis"] else {"lost": None})}
+                           for x, s in zip(range(i, k), st)],
             })
             i = k
         else:
             i += 1
-    # pages without text: compare rendered thumbnails
-    if any(not nl[i] for i in range(n)):
-        try:
-            doc = fitz.open(data["source"])
-        except Exception as e:
-            die("Cannot open source PDF: %s" % e)
-        for i in range(n - 1):
-            if not nl[i] and not nl[i + 1]:
-                d = img_diff(doc, i, i + 1)
-                if d < 0.03:
-                    review.append({"pages": [i + 1, i + 2], "score": round(d, 4),
-                                   "reason": "consecutive pages without text, image difference %.4f" % d})
+    # text-less neighbours that were not a build but look alike: let a human look
+    in_run = {p for r in runs for p in r["pages"]}
+    for i in range(n - 1):
+        if not nl[i] and not nl[i + 1] and not (i + 1 in in_run and i + 2 in in_run):
+            if any(r["pages"] == [i + 1, i + 2] for r in review):
+                continue
+            d = img_diff(vis.doc, i, i + 1)
+            if d < 0.03:
+                review.append({"pages": [i + 1, i + 2], "score": round(d, 4),
+                               "reason": "consecutive pages without text, image difference %.4f" % d})
     rem = sorted({p for r in runs for p in r["remove"]})
     return {"runs": runs, "review": review, "remove_suggested": rem, "page_count": n}
 
@@ -369,7 +592,7 @@ def line_in(l, kept_lines):
     return len(l) >= 10 and any(k.startswith(l) for k in kept_lines)
 
 
-def do_verify(data, rem):
+def do_verify(data, rem, visual=True):
     P = data["pages"]
     n = len(P)
     if len(rem) >= n:
@@ -391,15 +614,73 @@ def do_verify(data, rem):
         t = norm_line(p.get("title", ""))
         if t and t not in kept_titles and t not in missing_titles:
             missing_titles.append(t)
-    return {"ok": not lost, "kept_count": len(kept), "removed_count": len(rem),
-            "lost": lost, "titles_preserved": not missing_titles,
-            "missing_titles": missing_titles}
+    res = {"ok": not lost, "kept_count": len(kept), "removed_count": len(rem),
+           "lost": lost, "titles_preserved": not missing_titles,
+           "missing_titles": missing_titles}
+    if not visual:
+        return res
+    # images: every picture on a removed page must appear on some kept page
+    vis = Visuals(data["source"])
+    remset = set(rem)
+    kept_imgs = set()
+    for q in range(1, n + 1):
+        if q not in remset:
+            kept_imgs |= vis.images(q - 1)
+    lost_images = []
+    for r in rem:
+        miss = sorted(vis.images(r - 1) - kept_imgs)
+        if miss:
+            lost_images.append({"page": r, "images": len(miss)})
+    # figures/shapes/highlights: a removed page must be visually contained in
+    # the nearest kept page after it (a build) or before it (a duplicate)
+    visual_lost = []
+    for r in rem:
+        nxt = next((q for q in range(r + 1, n + 1) if q not in remset), None)
+        prv = next((q for q in range(r - 1, 0, -1) if q not in remset), None)
+        best = None
+        for q in (nxt, prv):
+            if q is None:
+                continue
+            v = vis.compare(r - 1, q - 1)
+            if v is None:
+                continue
+            if best is None or v["lost"] < best[1]["lost"]:
+                best = (q, v)
+            if v["level"] != "none" or (v["missing_images"] and v["lost"] <= VIS_MED):
+                best = None
+                break
+        else:
+            if best is None:
+                visual_lost.append({"page": r, "against": None, "lost": None})
+            else:
+                visual_lost.append({"page": r, "against": best[0], "lost": best[1]["lost"]})
+    res.update({"ok": not lost and not lost_images and not visual_lost,
+                "lost_images": lost_images, "visual_lost": visual_lost})
+    return res
 
 
 def cmd_verify(a):
     data = load_slides(a.slides)
     rem = parse_remove(a.remove, len(data["pages"]))
-    print(json.dumps(do_verify(data, rem), ensure_ascii=False, indent=1))
+    print(json.dumps(do_verify(data, rem, visual=not a.text_only), ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------- vdiff
+def cmd_vdiff(a):
+    vis = Visuals(a.input)
+    n = vis.doc.page_count
+    for p in (a.page_a, a.page_b):
+        if p < 1 or p > n:
+            die("Page out of range: %d (1-%d)" % (p, n))
+    v = vis.compare(a.page_a - 1, a.page_b - 1)
+    if v is None:
+        die("Pages have different sizes; cannot compare")
+    out = os.path.abspath(a.out or "vdiff_p%03d_p%03d.png" % (a.page_a, a.page_b))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    vis.diff_png(a.page_a - 1, a.page_b - 1, out, a.width)
+    v.update({"page_a": a.page_a, "page_b": a.page_b, "png": out,
+              "a_contained_in_b": v["level"] != "none"})
+    print(json.dumps(v, ensure_ascii=False, indent=1))
 
 
 # ---------------------------------------------------------------- build
@@ -475,12 +756,16 @@ def cmd_auto(a):
         if v["ok"]:
             break
         for item in v["lost"]:
-            restored.append({"page": item["page"], "lines": item["lines"]})
-            if item["page"] in rem:
-                rem.remove(item["page"])
+            restored.append({"page": item["page"], "why": "text", "lines": item["lines"]})
+        for item in v.get("lost_images", []):
+            restored.append({"page": item["page"], "why": "image", "images": item["images"]})
+        for item in v.get("visual_lost", []):
+            restored.append({"page": item["page"], "why": "figure", "lost": item["lost"]})
+        back = {r["page"] for r in restored}
+        rem = [p for p in rem if p not in back]
     verify = do_verify(data, rem) if rem else {
         "ok": True, "kept_count": n, "removed_count": 0, "lost": [],
-        "titles_preserved": True, "missing_titles": []}
+        "titles_preserved": True, "missing_titles": [], "lost_images": [], "visual_lost": []}
     res = do_build(source_pdf, out, rem_list=rem)
     report = {
         "input": src, "output": out, "workdir": work, "original_pages": n,
@@ -495,7 +780,8 @@ def cmd_auto(a):
     print("SIFT: %d -> %d pages" % (n, res["page_count"]))
     print("Removed pages: %s" % (",".join(map(str, rem)) or "none"))
     if restored:
-        print("Restored to protect content: %s" % ",".join(str(r["page"]) for r in restored))
+        print("Restored to protect content: %s" % ", ".join(
+            "%d (%s)" % (r["page"], r["why"]) for r in restored))
     if report["skipped_medium"]:
         print("Medium-confidence runs skipped (use --include-medium): %s" %
               "; ".join("%s" % r["pages"] for r in report["skipped_medium"]))
@@ -519,9 +805,14 @@ def main():
     p.add_argument("--thumb-width", type=int, default=480); p.set_defaults(f=cmd_extract)
     p = sp.add_parser("detect", help="find redundant build runs from slides.json")
     p.add_argument("slides"); p.add_argument("--out"); p.set_defaults(f=cmd_detect)
-    p = sp.add_parser("verify", help="check that removing pages loses no content")
+    p = sp.add_parser("verify", help="check that removing pages loses no text, image or figure")
     p.add_argument("slides"); p.add_argument("--remove", default="", help='e.g. "3-5,9"')
+    p.add_argument("--text-only", action="store_true", help="skip image and figure checks")
     p.set_defaults(f=cmd_verify)
+    p = sp.add_parser("vdiff", help="visual diff of two pages: metrics + side-by-side PNG")
+    p.add_argument("input"); p.add_argument("page_a", type=int); p.add_argument("page_b", type=int)
+    p.add_argument("--out"); p.add_argument("--width", type=int, default=480)
+    p.set_defaults(f=cmd_vdiff)
     p = sp.add_parser("build", help="write a PDF without the removed pages")
     p.add_argument("input"); p.add_argument("output")
     p.add_argument("--remove", default="", help='e.g. "3-5,9"'); p.set_defaults(f=cmd_build)

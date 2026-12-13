@@ -1,0 +1,190 @@
+{
+ "holdout4.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "remove"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "remove"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale to strong",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale to strong",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Scatter points added",
+   "label": "remove"
+  },
+  {
+   "frame": "Scatter points added",
+   "label": "keep"
+  },
+  {
+   "frame": "Middle box removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Middle box removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "keep"
+  },
+  {
+   "frame": "Panel with bullets",
+   "label": "remove"
+  },
+  {
+   "frame": "Panel with bullets",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale panel removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale panel removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Pie slice added",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slice added",
+   "label": "keep"
+  }
+ ],
+ "holdout4_scan.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "remove"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "remove"
+  },
+  {
+   "frame": "Light bars build",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale to strong",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale to strong",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Scatter points added",
+   "label": "remove"
+  },
+  {
+   "frame": "Scatter points added",
+   "label": "keep"
+  },
+  {
+   "frame": "Middle box removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Middle box removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Checkmarks appear",
+   "label": "keep"
+  },
+  {
+   "frame": "Panel with bullets",
+   "label": "remove"
+  },
+  {
+   "frame": "Panel with bullets",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale panel removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Pale panel removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Pie slice added",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slice added",
+   "label": "keep"
+  }
+ ]
+}

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 - 2026-12-13
+
+Trained visual check. 1.1 compared pages as one picture; 1.2 compares them object by object and was tuned and tested on a labelled benchmark (see README, "Visual accuracy").
+
+- New engine: ink on page A is split into objects (boxes, arrows, bars, dots, pictures); each must be found on page B, unchanged, where the layout moved it. Catches what 1.1 missed: a small dot or tick that moved, a highlight that moved to the next row while the rows stayed, two colours that swapped, a circle that became a square, a bar that grew, three circles that became two, an underline removed next to a box edge.
+- Not counted as loss: anti-aliasing, figures re-centred by the layout, thin arrows or circles drawn over a figure, translucent layers (Venn diagrams), a pale watermark under a new shape.
+- Pale fills (light grey panels, faint highlights, watermarks) are compared on pages with a text layer; a light box that turns darker is a change.
+- Scans (pages without a text layer) are rendered at 640 px and matched more strictly for small marks; their removals are never high confidence.
+- `vdiff` change map: lost objects are framed in red; orange marks content hidden under a thin new stroke.
+- `detect` and `verify` report `lost_components`; `verify` checks a removed page only against a kept page with the same title.
+- Faint text (Beamer's transparent "covered" text) no longer counts as visible content.
+- About 0.4 s per page pair.
+- New benchmark `tests/visual_bench/`: generators for a tuning deck and four held-out decks (Beamer/TikZ, LaTeX needed), simulated scans (`make_scans.py`, numpy needed), labels, and `score.py`.
+
 ## 1.1.0 - 2026-12-13
 
 Visual awareness: pictures, figures and highlights are now detected and protected, not only text.

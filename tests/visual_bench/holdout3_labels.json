@@ -1,0 +1,174 @@
+{
+ "holdout3.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Step plot",
+   "label": "remove"
+  },
+  {
+   "frame": "Step plot",
+   "label": "remove"
+  },
+  {
+   "frame": "Step plot",
+   "label": "keep"
+  },
+  {
+   "frame": "Logo swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Logo swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Circle grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Circle grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Network",
+   "label": "remove"
+  },
+  {
+   "frame": "Network",
+   "label": "remove"
+  },
+  {
+   "frame": "Network",
+   "label": "keep"
+  },
+  {
+   "frame": "Brace added",
+   "label": "remove"
+  },
+  {
+   "frame": "Brace added",
+   "label": "keep"
+  },
+  {
+   "frame": "Heatmap changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Heatmap changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Cross over box",
+   "label": "remove"
+  },
+  {
+   "frame": "Cross over box",
+   "label": "keep"
+  },
+  {
+   "frame": "Mask lifted",
+   "label": "remove"
+  },
+  {
+   "frame": "Mask lifted",
+   "label": "keep"
+  },
+  {
+   "frame": "Shade darker",
+   "label": "keep"
+  },
+  {
+   "frame": "Shade darker",
+   "label": "keep"
+  }
+ ],
+ "holdout3_scan.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Step plot",
+   "label": "remove"
+  },
+  {
+   "frame": "Step plot",
+   "label": "remove"
+  },
+  {
+   "frame": "Step plot",
+   "label": "keep"
+  },
+  {
+   "frame": "Logo swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Logo swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Circle grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Circle grows",
+   "label": "keep"
+  },
+  {
+   "frame": "Network",
+   "label": "remove"
+  },
+  {
+   "frame": "Network",
+   "label": "remove"
+  },
+  {
+   "frame": "Network",
+   "label": "keep"
+  },
+  {
+   "frame": "Brace added",
+   "label": "remove"
+  },
+  {
+   "frame": "Brace added",
+   "label": "keep"
+  },
+  {
+   "frame": "Heatmap changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Heatmap changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Cross over box",
+   "label": "remove"
+  },
+  {
+   "frame": "Cross over box",
+   "label": "keep"
+  },
+  {
+   "frame": "Mask lifted",
+   "label": "remove"
+  },
+  {
+   "frame": "Mask lifted",
+   "label": "keep"
+  },
+  {
+   "frame": "Shade darker",
+   "label": "keep"
+  },
+  {
+   "frame": "Shade darker",
+   "label": "keep"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "holdout.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Bars added",
+   "label": "remove"
+  },
+  {
+   "frame": "Bars added",
+   "label": "remove"
+  },
+  {
+   "frame": "Bars added",
+   "label": "keep"
+  },
+  {
+   "frame": "Bar value changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Bar value changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Crop into detail",
+   "label": "keep"
+  },
+  {
+   "frame": "Crop into detail",
+   "label": "keep"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "keep"
+  },
+  {
+   "frame": "Node recoloured",
+   "label": "keep"
+  },
+  {
+   "frame": "Node recoloured",
+   "label": "keep"
+  },
+  {
+   "frame": "Underline added",
+   "label": "remove"
+  },
+  {
+   "frame": "Underline added",
+   "label": "keep"
+  },
+  {
+   "frame": "Second picture",
+   "label": "remove"
+  },
+  {
+   "frame": "Second picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Look-alike picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Look-alike picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "keep"
+  },
+  {
+   "frame": "Callout covers figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Callout covers figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Map pins",
+   "label": "remove"
+  },
+  {
+   "frame": "Map pins",
+   "label": "remove"
+  },
+  {
+   "frame": "Map pins",
+   "label": "keep"
+  },
+  {
+   "frame": "Dots move",
+   "label": "keep"
+  },
+  {
+   "frame": "Dots move",
+   "label": "keep"
+  }
+ ],
+ "holdout_scan.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Bars added",
+   "label": "remove"
+  },
+  {
+   "frame": "Bars added",
+   "label": "remove"
+  },
+  {
+   "frame": "Bars added",
+   "label": "keep"
+  },
+  {
+   "frame": "Bar value changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Bar value changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Crop into detail",
+   "label": "keep"
+  },
+  {
+   "frame": "Crop into detail",
+   "label": "keep"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "remove"
+  },
+  {
+   "frame": "Ticks appear",
+   "label": "keep"
+  },
+  {
+   "frame": "Node recoloured",
+   "label": "keep"
+  },
+  {
+   "frame": "Node recoloured",
+   "label": "keep"
+  },
+  {
+   "frame": "Underline added",
+   "label": "remove"
+  },
+  {
+   "frame": "Underline added",
+   "label": "keep"
+  },
+  {
+   "frame": "Second picture",
+   "label": "remove"
+  },
+  {
+   "frame": "Second picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Look-alike picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Look-alike picture",
+   "label": "keep"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "remove"
+  },
+  {
+   "frame": "Pie slices",
+   "label": "keep"
+  },
+  {
+   "frame": "Callout covers figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Callout covers figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Map pins",
+   "label": "remove"
+  },
+  {
+   "frame": "Map pins",
+   "label": "remove"
+  },
+  {
+   "frame": "Map pins",
+   "label": "keep"
+  },
+  {
+   "frame": "Dots move",
+   "label": "keep"
+  },
+  {
+   "frame": "Dots move",
+   "label": "keep"
+  }
+ ]
+}

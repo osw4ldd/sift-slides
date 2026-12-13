@@ -22,7 +22,7 @@ Visual guide: `VISUAL_GUIDE` from the lead; if missing, `references/visual-check
    - Exception: if the lost line is clearly unimportant (page number, footer), do not restore. Note your reasoning.
    - If `titles_preserved` is false, `missing_titles` names titles that no kept page has. Restore pages until it is true, or justify in the notes why it is acceptable.
    - If `lost_images` lists a page, a picture on it is on no kept page. Restore that page.
-   - If `visual_lost` lists a page, its figures/highlights are not in its nearest kept page (`against`). Run `SCRIPT vdiff "<workdir>/source.pdf" <page> <against> --out "<workdir>/vdiff/check_<page>.png"`, Read the PNG, and restore the page if anything red matters. Only thin outlines from a restyled shape may be ignored; write why in the notes.
+   - If `visual_lost` lists a page, its figures/highlights are not in its nearest kept page with the same title (`against`; `null` if there is none). Run `SCRIPT vdiff "<workdir>/source.pdf" <page> <against> --out "<workdir>/vdiff/check_<page>.png"`, Read the PNG, and restore the page if anything red matters. Only thin outlines from a restyled shape may be ignored; write why in the notes.
    - `ok` is true only when text, images and figures are all preserved.
 3. **Build a draft**
    - `SCRIPT build "<workdir>/source.pdf" "<workdir>/draft.pdf" --remove <list>`

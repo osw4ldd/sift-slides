@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F08A24"></a>
-  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-1B2A41">
+  <img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-1B2A41">
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-1B2A41">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-F08A24">
   <img alt="PDF and PPTX" src="https://img.shields.io/badge/input-PDF%20%7C%20PPTX-1B2A41">
@@ -63,6 +63,25 @@ Removed in the demo: pages 3-6 (build-up of "First Law"), page 10 (question only
 ```
 python skills/sift/scripts/sift.py vdiff examples/visual_demo.pdf 10 11 --out diff.png
 ```
+
+### Visual accuracy
+
+Since 1.2 the visual check works object by object: each box, arrow, bar, dot and picture on a page must still be on the next page, unchanged, where the layout put it. It was trained on a labelled benchmark in [`tests/visual_bench/`](tests/visual_bench/): Beamer/TikZ decks covering builds, highlights, moved and reshaped shapes, swapped pictures, overlays, watermarks, pale fills and more, each also as a simulated scan (no text layer, JPEG noise, pixel jitter). Thresholds were tuned on the first set, then checked on held-out sets that were written later and not used for tuning until they had been scored once.
+
+| Set | Pages | Danger (must-keep page removed) | Redundant pages found | `verify` misses |
+| --- | --- | --- | --- | --- |
+| bench (tuning) | 61 | 0 | 100% | 0 |
+| holdout | 29 | 0 | 100% | 0 |
+| holdout2 | 25 | 0 | 100% | 0 |
+| holdout3 | 21 | 0 (first run: 1) | 100% | 0 (first run: 2) |
+| holdout4 (scored once, untouched) | 23 | 0 | 100% | 1 * |
+| Simulated scans, all five sets | 159 | 0 at high confidence; 2 at medium (pale shades) | 100% (medium) | 5 (pale shades, removed box) |
+
+\* The page after a box disappears. Everything on it is on the page before, so `verify` sees no loss; only "the box is gone" is new. The earlier sets label such pages "either"; holdout4 labels them "keep" and is reported as labelled.
+
+Holdout3's first run found the real gap: a light grey box (`gray!30`) that turns darker was invisible to 1.1/early 1.2 because pale fills were below the ink threshold. Pale fills are now objects of their own on pages with a text layer. On scans they stay below the noise floor, which is one reason scanned pages are never removed at high confidence.
+
+On five real lecture decks (464 pages), 1.2 removes exactly the same pages as 1.0 and 1.1: the visual check only stops removals that would lose something.
 
 ## How it works
 
@@ -157,9 +176,9 @@ python skills/sift/scripts/sift.py auto deck.pdf
 ## Limitations
 
 - In-slide PowerPoint animations already export as one page, so there is nothing to trim.
-- Scanned decks: pixel noise makes builds look like changes, so they go to review and rely on the analyzer's visual check; `auto` will not remove them.
+- Scanned decks: builds are detected, but never at high confidence, so `auto` leaves them unless `--include-medium` is given. Pale colours (light fills, faint shades) are below the scanner noise and are not compared.
 - Highlight walk-throughs are kept page by page by default. Ask the agent if you want only the last one.
-- Visual checks compare pages of the same size, rendered at 200 px wide; changes smaller than a few pixels at that size are not seen.
+- Visual checks compare pages of the same size, rendered 256 px wide (640 px for scans); changes smaller than about a pixel at that size are not seen. A change that only removes something (a box disappears) leaves a page that is a subset of the one before; SIFT keeps it unless told otherwise.
 - The LibreOffice conversion path is untested on macOS/Linux.
 
 ## Related projects
@@ -178,6 +197,8 @@ SIFT differs by adding agent review, an integrity check that restores lost conte
 ```
 python tests/make_demo_deck.py && python tests/make_visual_deck.py
 python -m unittest discover -s tests -v
+python tests/visual_bench/make_scans.py               # visual benchmark (numpy needed)
+python tests/visual_bench/score.py --labels holdout4_labels.json
 claude plugin validate .
 python assets/build_assets.py     # regenerate before/after images
 ```

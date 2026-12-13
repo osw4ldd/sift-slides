@@ -4,3 +4,7 @@ __pycache__/
 *.egg-info/
 .DS_Store
 Thumbs.db
+
+# simulated scans: rebuilt by tests/visual_bench/make_scans.py
+tests/visual_bench/*_scan.pdf
+vdiff_*.png

@@ -1,0 +1,494 @@
+{
+ "bench.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "keep"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "remove"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "remove"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "keep"
+  },
+  {
+   "frame": "Figure swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Figure swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "remove"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "remove"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curves added",
+   "label": "remove"
+  },
+  {
+   "frame": "Curves added",
+   "label": "remove"
+  },
+  {
+   "frame": "Curves added",
+   "label": "keep"
+  },
+  {
+   "frame": "Annotated photo",
+   "label": "remove"
+  },
+  {
+   "frame": "Annotated photo",
+   "label": "keep"
+  },
+  {
+   "frame": "Photo replaced",
+   "label": "keep"
+  },
+  {
+   "frame": "Photo replaced",
+   "label": "keep"
+  },
+  {
+   "frame": "Table fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Table fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Table fills",
+   "label": "keep"
+  },
+  {
+   "frame": "Value corrected",
+   "label": "keep"
+  },
+  {
+   "frame": "Value corrected",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Element disappears",
+   "label": "keep"
+  },
+  {
+   "frame": "Element disappears",
+   "label": "either"
+  },
+  {
+   "frame": "Arrow moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow moves",
+   "label": "keep"
+  },
+  {
+   "frame": "State colour",
+   "label": "keep"
+  },
+  {
+   "frame": "State colour",
+   "label": "keep"
+  },
+  {
+   "frame": "Small dot added",
+   "label": "remove"
+  },
+  {
+   "frame": "Small dot added",
+   "label": "keep"
+  },
+  {
+   "frame": "Line restyled",
+   "label": "either"
+  },
+  {
+   "frame": "Line restyled",
+   "label": "either"
+  },
+  {
+   "frame": "Repeated slide",
+   "label": "remove"
+  },
+  {
+   "frame": "Repeated slide",
+   "label": "either"
+  },
+  {
+   "frame": "Photo background",
+   "label": "remove"
+  },
+  {
+   "frame": "Photo background",
+   "label": "remove"
+  },
+  {
+   "frame": "Photo background",
+   "label": "keep"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "remove"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "remove"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "keep"
+  },
+  {
+   "frame": "Gradient background",
+   "label": "remove"
+  },
+  {
+   "frame": "Gradient background",
+   "label": "keep"
+  },
+  {
+   "frame": "Zoom in",
+   "label": "either"
+  },
+  {
+   "frame": "Zoom in",
+   "label": "keep"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "remove"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "remove"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Quiz answer",
+   "label": "remove"
+  },
+  {
+   "frame": "Quiz answer",
+   "label": "keep"
+  }
+ ],
+ "bench_scan.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "remove"
+  },
+  {
+   "frame": "Flow build with labels",
+   "label": "keep"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "remove"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "remove"
+  },
+  {
+   "frame": "Shapes only",
+   "label": "keep"
+  },
+  {
+   "frame": "Figure swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Figure swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Alert walk-through",
+   "label": "either"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "either"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "either"
+  },
+  {
+   "frame": "Covered transparent",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curve changes",
+   "label": "keep"
+  },
+  {
+   "frame": "Curves added",
+   "label": "remove"
+  },
+  {
+   "frame": "Curves added",
+   "label": "remove"
+  },
+  {
+   "frame": "Curves added",
+   "label": "keep"
+  },
+  {
+   "frame": "Annotated photo",
+   "label": "remove"
+  },
+  {
+   "frame": "Annotated photo",
+   "label": "keep"
+  },
+  {
+   "frame": "Photo replaced",
+   "label": "keep"
+  },
+  {
+   "frame": "Photo replaced",
+   "label": "keep"
+  },
+  {
+   "frame": "Table fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Table fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Table fills",
+   "label": "keep"
+  },
+  {
+   "frame": "Value corrected",
+   "label": "keep"
+  },
+  {
+   "frame": "Value corrected",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Box highlight moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Element disappears",
+   "label": "keep"
+  },
+  {
+   "frame": "Element disappears",
+   "label": "either"
+  },
+  {
+   "frame": "Arrow moves",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrow moves",
+   "label": "keep"
+  },
+  {
+   "frame": "State colour",
+   "label": "keep"
+  },
+  {
+   "frame": "State colour",
+   "label": "keep"
+  },
+  {
+   "frame": "Small dot added",
+   "label": "remove"
+  },
+  {
+   "frame": "Small dot added",
+   "label": "keep"
+  },
+  {
+   "frame": "Line restyled",
+   "label": "either"
+  },
+  {
+   "frame": "Line restyled",
+   "label": "either"
+  },
+  {
+   "frame": "Repeated slide",
+   "label": "remove"
+  },
+  {
+   "frame": "Repeated slide",
+   "label": "either"
+  },
+  {
+   "frame": "Photo background",
+   "label": "remove"
+  },
+  {
+   "frame": "Photo background",
+   "label": "remove"
+  },
+  {
+   "frame": "Photo background",
+   "label": "keep"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "remove"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "remove"
+  },
+  {
+   "frame": "Dark theme",
+   "label": "keep"
+  },
+  {
+   "frame": "Gradient background",
+   "label": "remove"
+  },
+  {
+   "frame": "Gradient background",
+   "label": "keep"
+  },
+  {
+   "frame": "Zoom in",
+   "label": "either"
+  },
+  {
+   "frame": "Zoom in",
+   "label": "keep"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "remove"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "remove"
+  },
+  {
+   "frame": "Text reflow with figure",
+   "label": "keep"
+  },
+  {
+   "frame": "Quiz answer",
+   "label": "remove"
+  },
+  {
+   "frame": "Quiz answer",
+   "label": "keep"
+  }
+ ]
+}

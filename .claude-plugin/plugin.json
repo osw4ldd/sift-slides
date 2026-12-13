@@ -1,6 +1,6 @@
 {
   "name": "sift",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Remove redundant incremental-build pages and duplicates from slide decks (PDF/PPTX), including figure and image builds, verify no text, image or figure is lost, and export a clean PDF.",
   "author": {
     "name": "osw4ldd",

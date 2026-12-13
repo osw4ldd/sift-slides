@@ -26,6 +26,7 @@ Visual guide: `VISUAL_GUIDE` from the lead; if missing, `references/visual-check
    - Does the kept page carry everything the pages to be removed show? Not only text: also diagrams, images, highlights and colored boxes.
    - Does the next page change content (bullet text edited, a different bullet highlighted) or only add to it?
    - Each run has a `visual` list per step (`lost`, `added`, `missing_images`). `lost` above 0 or `missing_images` above 0 means something visual changes: look closer.
+   - Runs on scanned pages (no text layer) are never `high`. Confirm each one with `vdiff` before you put it in `remove`, and read small numbers with `--width 800`.
    - For every `review` entry and every run step with `lost` above 0, run `SCRIPT vdiff "<workdir>/source.pdf" <A> <B> --out "<workdir>/vdiff/pA_pB.png"` and Read the PNG. Red = lost if A is removed, green = added on B. Decide with the table in the visual guide.
 4. **Watch for traps**
    - A quiz slide where the answer is revealed is kept. Only the question-only page can be removed.

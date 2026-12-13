@@ -1,0 +1,206 @@
+{
+ "holdout2.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Legend added",
+   "label": "remove"
+  },
+  {
+   "frame": "Legend added",
+   "label": "keep"
+  },
+  {
+   "frame": "Venn build",
+   "label": "remove"
+  },
+  {
+   "frame": "Venn build",
+   "label": "remove"
+  },
+  {
+   "frame": "Venn build",
+   "label": "keep"
+  },
+  {
+   "frame": "Row highlight",
+   "label": "keep"
+  },
+  {
+   "frame": "Row highlight",
+   "label": "keep"
+  },
+  {
+   "frame": "Gantt progress",
+   "label": "keep"
+  },
+  {
+   "frame": "Gantt progress",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "remove"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "remove"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "keep"
+  },
+  {
+   "frame": "Colour swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Colour swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "remove"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "remove"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "keep"
+  },
+  {
+   "frame": "Shape removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Shape removed",
+   "label": "either"
+  },
+  {
+   "frame": "Annotation ring",
+   "label": "either"
+  },
+  {
+   "frame": "Annotation ring",
+   "label": "keep"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "keep"
+  }
+ ],
+ "holdout2_scan.pdf": [
+  {
+   "frame": "Title",
+   "label": "keep"
+  },
+  {
+   "frame": "Legend added",
+   "label": "remove"
+  },
+  {
+   "frame": "Legend added",
+   "label": "keep"
+  },
+  {
+   "frame": "Venn build",
+   "label": "remove"
+  },
+  {
+   "frame": "Venn build",
+   "label": "remove"
+  },
+  {
+   "frame": "Venn build",
+   "label": "keep"
+  },
+  {
+   "frame": "Row highlight",
+   "label": "keep"
+  },
+  {
+   "frame": "Row highlight",
+   "label": "keep"
+  },
+  {
+   "frame": "Gantt progress",
+   "label": "keep"
+  },
+  {
+   "frame": "Gantt progress",
+   "label": "keep"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "remove"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "remove"
+  },
+  {
+   "frame": "Arrows between boxes",
+   "label": "keep"
+  },
+  {
+   "frame": "Colour swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Colour swap",
+   "label": "keep"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "remove"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "remove"
+  },
+  {
+   "frame": "Watermark build",
+   "label": "keep"
+  },
+  {
+   "frame": "Shape removed",
+   "label": "keep"
+  },
+  {
+   "frame": "Shape removed",
+   "label": "either"
+  },
+  {
+   "frame": "Annotation ring",
+   "label": "either"
+  },
+  {
+   "frame": "Annotation ring",
+   "label": "keep"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "remove"
+  },
+  {
+   "frame": "Grid fills",
+   "label": "keep"
+  }
+ ]
+}

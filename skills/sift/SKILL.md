@@ -67,7 +67,7 @@ Keep it short:
 ## 9. Notes
 
 - If builds are in-slide animations inside a PPTX, the PDF export already has one page per slide. Nothing to remove; tell the user.
-- Scanned or image-only PDFs yield no text. Exact image-only builds are detected by pixel comparison; noisy scans need the analyzer's visual check (`vdiff` plus thumbnails).
+- Scanned or image-only PDFs yield no text. Builds are still detected by comparing objects on the page, but scan removals are never high confidence: the analyzer confirms them with `vdiff`, and `auto` leaves them alone unless `--include-medium` is given.
 - `SCRIPT vdiff <pdf> A B --out diff.png` writes page A, page B and a change map (red = lost if A is removed, green = added on B) and prints the metrics. Use it whenever a decision depends on a picture or figure.
 - Integrity always wins over removal. If a kept page does not show something a removed page showed (a line, a picture, a figure state, a highlight), the page is not removed.
 - Standalone mode without Claude agents: `SCRIPT auto <input> [-o out.pdf] [--include-medium] [--workdir DIR]` runs the whole pipeline with high-confidence removals only (medium with the flag), restores pages that would lose text, pictures or figures, and prints a summary plus JSON. Same-text pages whose visuals differ are listed under review and never removed by `auto`.
